@@ -12,7 +12,7 @@ jobs:
         with: {distribution: temurin, java-version: '17'}
       - uses: actions/setup-node@v4
         with: {node-version: '20'}
-      - run: unzip -o luz-capacitor.zip -d capacitor && cd capacitor/luz-capacitor && npm install --no-audit --no-fund && npx cap sync android
+      - run: unzip -o luz-capacitor.zip -d capacitor && cd capacitor/luz-capacitor && npm install --legacy-peer-deps --no-audit --no-fund && npx cap sync android
       - run: cd capacitor/luz-capacitor/android && ./gradlew assembleDebug --console=plain
       - uses: actions/upload-artifact@v4
         with: {name: luz-palavra-apk, path: capacitor/luz-capacitor/android/app/build/outputs/apk/debug/*.apk}
